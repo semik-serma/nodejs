@@ -11,14 +11,14 @@ const transporter = nodemailer.createTransport({
 });
 
 // Wrap in an async IIFE so we can use await.
-(async () => {
+export const sendmail=async (otp) => {
   const info = await transporter.sendMail({
     from: '"Maddison Foo Koch" <maddison53@ethereal.email>',
     to: "semikserma@gmail.com",
     subject: "Hello ✔",
     text: "Hello world?", // plain‑text body
-    html: "<b>Hello semik</b>", // HTML body
+    html: `<p>you otp is <b>${otp}</b></p>`, // HTML body
   });
 
   console.log("Message sent:", info.messageId);
-})();
+}
